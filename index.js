@@ -11,7 +11,7 @@
  * getCohort({cohort: 3476, name: "Charlie"}); // 3476
  */
 export function getCohort(student) {
-  // TODO
+  return student.cohort;
 }
 
 /**
@@ -30,7 +30,11 @@ export function getCohort(student) {
  * sortStudents({cohort: 1, name: "Alice"}, {cohort: 2, name: "Alice"}); // {cohort: 1, name: "Alice"}
  */
 export function sortStudents(studentA, studentB) {
-  // TODO
+  if (studentA.name <= studentB.name) {
+    return studentA;
+  } else {
+    return studentB;
+  }
 }
 
 /**
@@ -47,7 +51,7 @@ export function sortStudents(studentA, studentB) {
  * makeFlag("yellow", "triangle"); // { color: "yellow", icon: "triangle" }
  */
 export function makeFlag(color, icon) {
-  // TODO
+  return { color: color, icon: icon };
 }
 
 /**
@@ -63,7 +67,7 @@ export function makeFlag(color, icon) {
  * increment({value: -5}); // {value: -4}
  */
 export function increment(count) {
-  // TODO
+  return { value: count.value + 1 };
 }
 
 /**
@@ -90,7 +94,17 @@ export function increment(count) {
  *
  */
 export function getTaxicabDistance(from, to) {
-  // TODO
+  let dx = from.x - to.x;
+  if (dx < 0) {
+    dx = -dx;
+  }
+
+  let dy = from.y - to.y;
+  if (dy < 0) {
+    dy = -dy;
+  }
+
+  return dx + dy;
 }
 
 /**
@@ -106,7 +120,15 @@ export function getTaxicabDistance(from, to) {
  * getHerbivores([{name: "Rabbit", isHerbivore: true}]); // [{name: "Rabbit", isHerbivore: true}]
  */
 export function getHerbivores(animals) {
-  // TODO
+  const result = [];
+
+  for (const animal of animals) {
+    if (animal.isHerbivore) {
+      result.push(animal);
+    }
+  }
+
+  return result;
 }
 
 /**
@@ -122,7 +144,15 @@ export function getHerbivores(animals) {
  * getCarnivoreNames([{name: "Wolf", isCarnivore: true}]); // ["Wolf"]
  */
 export function getCarnivoreNames(animals) {
-  // TODO
+  const result = [];
+
+  for (const animal of animals) {
+    if (animal.isCarnivore) {
+      result.push(animal.name);
+    }
+  }
+
+  return result;
 }
 
 /**
@@ -143,7 +173,13 @@ export function getCarnivoreNames(animals) {
  * getTotalCost([{name: "Notebook", quantity: 0, price: 5}]); // 0
  */
 export function getTotalCost(cart) {
-  // TODO
+  let total = 0;
+
+  for (const item of cart) {
+    total += item.quantity * item.price;
+  }
+
+  return total;
 }
 
 /**
@@ -163,7 +199,13 @@ export function getTotalCost(cart) {
  * zip(["x"], ["x"]); // {x: "x"}
  */
 export function zip(keys, values) {
-  // TODO
+  const result = {};
+
+  for (let i = 0; i < keys.length; i++) {
+    result[keys[i]] = values[i];
+  }
+
+  return result;
 }
 
 /**
@@ -179,5 +221,15 @@ export function zip(keys, values) {
  * countCharacters("aAa"); // {a: 2, A: 1}
  */
 export function countCharacters(word) {
-  // TODO
+  const counts = {};
+
+  for (const char of word) {
+    if (counts[char] === undefined) {
+      counts[char] = 1;
+    } else {
+      counts[char] += 1;
+    }
+  }
+
+  return counts;
 }
